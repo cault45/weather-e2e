@@ -1,0 +1,58 @@
+expected_columns:
+  - time
+  - temperature_2m
+  - relative_humidity_2m
+  - wind_speed_10m
+  - precipitation
+  - visibility
+  - rain
+  - cloud_cover_total
+  - location_id
+  - city
+
+required_columns:
+  - time
+  - temperature_2m
+  - location_id
+
+data_types:
+  time: datetime
+  temperature: float
+  humidity: float
+  wind_speed: float
+  precipitation: float
+  visibility: float
+  rain: float
+  cloud_cover_total: float
+  location_id: float
+  city: string
+
+constraints:
+  temperature:
+    min: -50
+    max: 60
+
+  wind_speed:
+    min: 0
+    max: 500
+
+  time:
+    no_future_dates: true
+    min_date: "2020-01-01"
+
+unique_columns:
+  - location_id
+  - time
+
+time_column:
+  - time
+
+country:
+  - Berlin: Germany
+  - London: United Kingdom
+  - Paris: France
+
+# no future timestamps
+# no impossible historic date
+# increasing time per row
+# missing time gaps
